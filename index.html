@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oliver's Minecraft Spelling Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Canvas now fills the container, effectively fullscreen within window -->
+        <canvas id="gameCanvas"></canvas>
+        
+        <div id="ui-layer">
+            <div id="hearts-container"></div>
+            <div id="timer-container">Time: <span id="timer">10:00</span></div>
+            <div id="score-container">Score: <span id="score">0</span></div>
+        </div>
+
+        <div id="spelling-interface" class="hidden">
+            <div id="hint-box">
+                <div id="definition"></div>
+            </div>
+            <!-- Large First Letter + Blanks Display -->
+            <div id="word-structure"></div>
+            
+            <div id="input-area">
+                <input type="text" id="word-input" autocomplete="off" spellcheck="false" placeholder="Type word here">
+                <button id="submit-btn">Enter</button>
+                <button id="skip-btn" title="Get a new word">Skip</button>
+            </div>
+            <div id="feedback"></div>
+        </div>
+
+        <div id="game-over-screen" class="hidden">
+            <h1>Game Over!</h1>
+            <p>Final Score: <span id="final-score">0</span></p>
+            <button id="restart-btn">Play Again</button>
+        </div>
+        
+        <div id="start-screen">
+            <h1>Oliver's Adventure</h1>
+            <p>Use Right Arrow to run.</p>
+            <p>Spell words to break walls and defeat zombies!</p>
+            <button id="start-btn">Start Game</button>
+        </div>
+    </div>
+
+    <script src="words.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

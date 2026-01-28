@@ -1,0 +1,212 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Minecraft', 'Courier New', monospace;
+    width: 100vw;
+    height: 100vh;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #87CEEB; /* Sky blue */
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 5;
+}
+
+#hearts-container {
+    font-size: 32px;
+    color: red;
+    text-shadow: 2px 2px 0 #000;
+    min-width: 150px;
+}
+
+#score-container {
+    font-size: 32px;
+    color: white;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 #000;
+    min-width: 150px;
+    text-align: right;
+}
+
+#timer-container {
+    font-size: 32px;
+    color: #ffff55; /* Minecraft Yellow */
+    font-weight: bold;
+    text-shadow: 2px 2px 0 #000;
+}
+
+/* Spelling Interface - Integrated look */
+#spelling-interface {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 30px;
+    border: 4px solid #fff;
+    border-radius: 0; /* Minecraft style sharp corners */
+    color: white;
+    text-align: center;
+    width: 60%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.5);
+}
+
+#hint-box {
+    margin-bottom: 10px;
+}
+
+#definition {
+    font-size: 24px;
+    line-height: 1.4;
+    color: #ffff55; /* Minecraft Yellow */
+    text-shadow: 2px 2px #000;
+}
+
+#word-structure {
+    font-size: 40px;
+    letter-spacing: 5px;
+    font-weight: bold;
+    margin: 10px 0;
+    font-family: monospace;
+    color: #fff;
+    text-shadow: 2px 2px #000;
+}
+
+#input-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+#word-input {
+    font-size: 28px;
+    padding: 10px;
+    border: 2px solid #777;
+    background-color: rgba(0,0,0,0.5);
+    color: white;
+    font-family: inherit;
+    width: 300px;
+    text-align: center;
+}
+
+#word-input:focus {
+    outline: none;
+    border-color: #fff;
+    background-color: rgba(0,0,0,0.8);
+}
+
+button {
+    padding: 10px 25px;
+    font-size: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    color: white;
+    background-color: #777;
+    border: 2px solid #333;
+    border-bottom: 4px solid #333;
+    text-shadow: 1px 1px #000;
+}
+
+button:active {
+    border-bottom: 2px solid #333;
+    transform: translateY(2px);
+}
+
+button:disabled {
+    background-color: #555 !important;
+    color: #888;
+    cursor: not-allowed;
+    border-color: #444;
+}
+
+#submit-btn {
+    background-color: #4CAF50; /* Green */
+    border-color: #2E7D32;
+}
+
+#skip-btn {
+    background-color: #FF9800; /* Orange */
+    border-color: #EF6C00;
+}
+
+#feedback {
+    height: 30px;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.correct { color: #55FF55; }
+.incorrect { color: #FF5555; }
+
+/* Screens */
+#game-over-screen, #start-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 60px;
+    color: #ffff55;
+    text-shadow: 4px 4px 0 #3f3f3f;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Animations */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.4s;
+}
